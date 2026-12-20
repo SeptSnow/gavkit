@@ -5,8 +5,24 @@ REPO="SeptSnow/gavkit"
 BIN_DIR="/usr/local/bin"
 BIN_NAME="gavkit"
 
+if [ -t 1 ]; then
+    GREEN='\033[1;32m'
+    RESET='\033[0m'
+else
+    GREEN=''
+    RESET=''
+fi
+
+if [ -t 2 ]; then
+    RED='\033[1;31m'
+    RESET_ERR='\033[0m'
+else
+    RED=''
+    RESET_ERR=''
+fi
+
 fail() {
-    printf 'error: %s\n' "$*" >&2
+    printf '\n%s✗ installation failed: %s%s\n' "$RED" "$*" "$RESET_ERR" >&2
     exit 1
 }
 
@@ -51,34 +67,41 @@ fi
 asset="${BIN_NAME}-${tag}-${target}.tar.gz"
 url="https://github.com/${REPO}/releases/download/${tag}/${asset}"
 
-tmp_dir="$(mktemp -d)"
+tmp_dir="$(mktemp -d)" || fail "failed to create temporary directory"
 cleanup() {
     rm -rf "$tmp_dir"
 }
 trap cleanup EXIT INT TERM
 
 download "$url" "$tmp_dir/$asset" || fail "failed to download $url"
-tar -xzf "$tmp_dir/$asset" -C "$tmp_dir"
+tar -xzf "$tmp_dir/$asset" -C "$tmp_dir" || fail "failed to extract $asset"
 [ -f "$tmp_dir/$BIN_NAME" ] || fail "archive does not contain $BIN_NAME"
-chmod 0755 "$tmp_dir/$BIN_NAME"
+chmod 0755 "$tmp_dir/$BIN_NAME" || fail "failed to set executable permissions"
 
 if [ ! -d "$BIN_DIR" ]; then
     if [ "$(id -u)" -eq 0 ]; then
-        mkdir -p "$BIN_DIR"
+        mkdir -p "$BIN_DIR" || fail "failed to create $BIN_DIR"
     elif command -v sudo >/dev/null 2>&1; then
-        sudo mkdir -p "$BIN_DIR"
+        sudo mkdir -p "$BIN_DIR" || fail "failed to create $BIN_DIR"
     else
         fail "$BIN_DIR does not exist and sudo is not available"
     fi
 fi
 
 if [ "$(id -u)" -eq 0 ] || [ -w "$BIN_DIR" ]; then
-    install -m 0755 "$tmp_dir/$BIN_NAME" "$BIN_DIR/$BIN_NAME"
+    install -m 0755 "$tmp_dir/$BIN_NAME" "$BIN_DIR/$BIN_NAME" ||
+        fail "failed to install to $BIN_DIR/$BIN_NAME"
 elif command -v sudo >/dev/null 2>&1; then
-    sudo install -m 0755 "$tmp_dir/$BIN_NAME" "$BIN_DIR/$BIN_NAME"
+    sudo install -m 0755 "$tmp_dir/$BIN_NAME" "$BIN_DIR/$BIN_NAME" ||
+        fail "failed to install to $BIN_DIR/$BIN_NAME"
 else
     fail "$BIN_DIR is not writable and sudo is not available"
 fi
 
-printf 'installed %s to %s\n' "$tag" "$BIN_DIR/$BIN_NAME"
-"$BIN_DIR/$BIN_NAME" --version
+installed_version="$("$BIN_DIR/$BIN_NAME" --version 2>/dev/null)" ||
+    fail "installed binary could not be executed"
+
+printf '\n%s✓ installation successful%s\n' "$GREEN" "$RESET"
+printf '  package: %s\n' "$tag"
+printf '  location: %s\n' "$BIN_DIR/$BIN_NAME"
+printf '  version: %s\n' "$installed_version"
