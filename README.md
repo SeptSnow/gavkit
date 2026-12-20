@@ -11,6 +11,28 @@ A command-line tool for listing Maven artifact versions, reading `maven-metadata
 - Sort by Maven version semantics, handling qualifiers such as `alpha`, `beta`, `rc`, `SNAPSHOT` and `sp`
 - Fetch multiple coordinates concurrently while preserving argument order in the output
 
+## Install
+
+The install script supports Linux x86_64 and installs `gavkit` to `/usr/local/bin`, using `sudo` when required
+
+Install the latest release:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/SeptSnow/gavkit/master/install.sh | sh
+```
+
+Install a specific version:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/SeptSnow/gavkit/master/install.sh | sh -s -- v0.1.0
+```
+
+Uninstall:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/SeptSnow/gavkit/master/uninstall.sh | sh
+```
+
 ## Build
 
 ```sh
