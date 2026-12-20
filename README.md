@@ -18,19 +18,19 @@ The install script supports Linux x86_64 and installs `gavkit` to `/usr/local/bi
 Install the latest release:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/SeptSnow/gavkit/master/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/SeptSnow/gavkit/refs/heads/master/install.sh | sh
 ```
 
 Install a specific version:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/SeptSnow/gavkit/master/install.sh | sh -s -- v0.1.0
+curl -fsSL https://raw.githubusercontent.com/SeptSnow/gavkit/refs/heads/master/install.sh | sh -s -- v0.1.0
 ```
 
 Uninstall:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/SeptSnow/gavkit/master/uninstall.sh | sh
+curl -fsSL https://raw.githubusercontent.com/SeptSnow/gavkit/refs/heads/master/uninstall.sh | sh
 ```
 
 ## Build
