@@ -22,7 +22,7 @@ else
 fi
 
 fail() {
-    printf '\n%s✗ installation failed: %s%s\n' "$RED" "$*" "$RESET_ERR" >&2
+    printf '\n%b✗ installation failed: %s%b\n' "$RED" "$*" "$RESET_ERR" >&2
     exit 1
 }
 
@@ -101,7 +101,7 @@ fi
 installed_version="$("$BIN_DIR/$BIN_NAME" --version 2>/dev/null)" ||
     fail "installed binary could not be executed"
 
-printf '\n%s✓ installation successful%s\n' "$GREEN" "$RESET"
+printf '\n%b✓ installation successful%b\n' "$GREEN" "$RESET"
 printf '  package: %s\n' "$tag"
 printf '  location: %s\n' "$BIN_DIR/$BIN_NAME"
 printf '  version: %s\n' "$installed_version"

@@ -22,7 +22,7 @@ else
 fi
 
 fail() {
-    printf '\n%s✗ uninstallation failed: %s%s\n' "$RED" "$*" "$RESET_ERR" >&2
+    printf '\n%b✗ uninstallation failed: %s%b\n' "$RED" "$*" "$RESET_ERR" >&2
     exit 1
 }
 
@@ -39,5 +39,5 @@ else
     fail "$BIN_DIR is not writable and sudo is not available"
 fi
 
-printf '\n%s✓ uninstallation successful%s\n' "$GREEN" "$RESET"
+printf '\n%b✓ uninstallation successful%b\n' "$GREEN" "$RESET"
 printf '  removed: %s\n' "$target"
